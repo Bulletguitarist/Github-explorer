@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+# 🔭 GitHub Open Source Explorer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> A GitHub-themed interactive dashboard to explore, filter, and analyze trending open-source repositories — built with React.js and Recharts.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-Latest-22B5BF?style=flat)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- 🔍 **Live Search** — Search across repo names, descriptions, and topics
+- 🏷️ **Language Filter** — Filter by 10+ programming languages with counts
+- ⭐ **Sort Options** — Sort by Most Stars, Most Forks, or Recently Updated
+- 📊 **Analytics Dashboard** — Bar charts, language distribution, and data table
+- 📈 **Repo Detail Modal** — Star history, issue activity charts, language breakdown
+- 🔖 **Bookmarking** — Star/unstar repos with a dedicated Starred tab
+- 📝 **Notes** — Write and save personal notes for any repository
+- 🎨 **GitHub Dark Theme** — Pixel-perfect GitHub UI with real Octicon SVGs and owner avatars
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🚀 Getting Started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prerequisites
 
-### `npm run build`
+- [Node.js](https://nodejs.org/) v16 or higher
+- npm (comes with Node.js)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Installation
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# 1. Clone the repo
+git clone https://github.com/Bulletguitarist/Github-explorer.git
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 2. Go into the project folder
+cd Github-explorer
 
-### `npm run eject`
+# 3. Install dependencies
+npm install
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# 4. Install Recharts (if not already installed)
+npm install recharts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# 5. Start the development server
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+App will open at **github-explorer-3dwy.vercel.app** 
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## 🏗️ Project Structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+github-explorer/
+├── public/
+│   └── index.html
+├── src/
+│   └── App.js          ← Entire app (components + data + logic)
+├── package.json
+└── README.md
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Components
 
-### Code Splitting
+| Component | Description |
+|-----------|-------------|
+| `App` | Root component — state, filtering, sorting, tab routing |
+| `RepoCard` | Single repo card with stats, avatar, topics, star button |
+| `Modal` | Full-screen detail popup with charts, about info, notes |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 🛠️ Tech Stack
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Technology | Purpose |
+|------------|---------|
+| **React.js** (CRA) | UI framework |
+| **Recharts** | Bar, Line, Pie charts |
+| **Inline CSS** | GitHub-themed dark UI |
+| **GitHub CDN** | Owner avatars |
+| **Vercel** | Deployment & CI/CD |
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📊 Dataset
 
-### Advanced Configuration
+Ships with **12 pre-loaded repositories** covering major languages:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+| Repo | Language | Stars |
+|------|----------|-------|
+| facebook/react | JavaScript | 221k |
+| torvalds/linux | C++ | 170k |
+| microsoft/vscode | TypeScript | 160k |
+| kubernetes/kubernetes | Go | 108k |
+| vercel/next.js | TypeScript | 122k |
+| rust-lang/rust | Rust | 94k |
+| + 6 more... | | |
 
-### Deployment
+> To use **live GitHub API data**, replace `SAMPLE_REPOS` with a `fetch()` call:
+> ```js
+> useEffect(() => {
+>   fetch("https://api.github.com/search/repositories?q=stars:>10000&sort=stars")
+>     .then(res => res.json())
+>     .then(data => setRepos(data.items));
+> }, []);
+> ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## 🚢 Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is deployed on **Vercel** with automatic CI/CD:
+
+```bash
+# Push to GitHub → Vercel auto-deploys
+git add .
+git commit -m "your message"
+git push
+```
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+---
+
+## 🐛 Known Issues Fixed
+
+| Issue | Fix |
+|-------|-----|
+| `no-dupe-keys` ESLint error (Vercel build) | Removed duplicate `background` property |
+| `jsx-a11y/alt-text` warning | Added `alt` attribute to all `img` tags |
+
+---
+
+## 🔮 Future Plans
+
+- [ ] Live GitHub REST API integration with auth token
+- [ ] localStorage persistence for bookmarks and notes
+- [ ] GitHub OAuth login
+- [ ] Compare two repos side-by-side
+- [ ] Dark / Light theme toggle
+- [ ] Export bookmarks as JSON
+
