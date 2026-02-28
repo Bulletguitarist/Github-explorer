@@ -97,7 +97,7 @@ function RepoCard({ repo, bookmarked, onBookmark, onOpenModal }) {
         {/* Star button */}
         <button
           onClick={() => onBookmark(repo)}
-          style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 5, background: "none", border: `1px solid ${GH.border}`, borderRadius: 6, padding: "4px 12px", color: bookmarked ? GH.yellow : GH.textMuted, cursor: "pointer", fontSize: 12, fontWeight: 500, transition: "all 0.15s", background: bookmarked ? "rgba(227,179,65,0.1)" : "transparent" }}
+          style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 5, background: bookmarked ? "rgba(227,179,65,0.1)" : "transparent", border: `1px solid ${GH.border}`, borderRadius: 6, padding: "4px 12px", color: bookmarked ? GH.yellow : GH.textMuted, cursor: "pointer", fontSize: 12, fontWeight: 500, transition: "all 0.15s" }}
         >
           <StarIcon /> {bookmarked ? "Starred" : "Star"}
         </button>
@@ -459,7 +459,7 @@ export default function App() {
                     >
                       <td style={{ padding: "10px 16px" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                          <img src={r.owner.avatar_url} style={{ width: 18, height: 18, borderRadius: "50%" }} onError={e=>{e.target.onerror=null;e.target.src=`https://ui-avatars.com/api/?name=${r.owner.login}&background=21262d&color=8b949e`}} />
+                          <img src={r.owner.avatar_url} alt={r.owner.login} style={{ width: 18, height: 18, borderRadius: "50%" }} onError={e=>{e.target.onerror=null;e.target.src=`https://ui-avatars.com/api/?name=${r.owner.login}&background=21262d&color=8b949e`}} />
                           <span style={{ color: GH.blue, fontSize: 13 }}>{r.full_name}</span>
                         </div>
                       </td>
